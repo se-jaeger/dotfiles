@@ -142,47 +142,20 @@ ctrl-alt-shift-comma = "balance-sizes"
 
 # Some apps should be floating
 [[on-window-detected]]
-if.app-id = "com.apple.finder"
-run = "layout floating"
-
-[[on-window-detected]]
-if.app-id = "net.freemacsoft.AppCleaner"
-run = "layout floating"
-
-[[on-window-detected]]
 if.app-id = "com.bitwarden.desktop"
 run = "layout floating"
 
 [[on-window-detected]]
-if.app-id = "org.mozilla.librewolf"
-if.window-title-regex-substring = ".*bitwarden password manager.*"
-check-further-callbacks = true
-run = "layout floating"
-
-# TODO: Betterbid Popup
-[[on-window-detected]]
-if.app-id = "org.mozilla.betterbird"
-if.window-title-regex-substring = ".+"
-check-further-callbacks = true
+if.app-id = "com.apple.finder"
 run = "layout floating"
 
 # Window and Monitor setup
 [[on-window-detected]]
-if.app-id = "com.mitchellh.ghostty"
+if.app-id = "dev.zellij.Zellij"
 run = "move-node-to-workspace q"
 
 [[on-window-detected]]
-if.app-id = "org.mozilla.librewolf"
-check-further-callbacks = true
-run = "move-node-to-workspace q"
-
-[[on-window-detected]]
-if.app-id = "com.microsoft.teams2"
-run = "move-node-to-workspace w"
-
-[[on-window-detected]]
-if.app-id = "org.mozilla.betterbird"
-check-further-callbacks = true
+if.app-id = "eu.betterbird.betterbird"
 run = "move-node-to-workspace w"
 
 [workspace-to-monitor-force-assignment]

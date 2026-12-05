@@ -3,9 +3,10 @@ if status is-interactive
     #######################
 
     abbr --position command b brew
+    abbr --position command t tuxedo
     abbr --position command m z
     abbr --position command k kubectl
-    abbr --position command h helm --kube-context sjaeger
+    abbr --position command h helm
     abbr --position command o open
     abbr --position command c clear
     abbr --position command jf yazi

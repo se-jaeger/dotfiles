@@ -1,3 +1,32 @@
+[language-server]
+badness = { command = "badness", args = ["lsp"] }
+
+## #######################
+# Set up additional LSPs #
+[language-server.texlab.config.texlab]
+formatterLineLength = 160
+
+[language-server.zettelkasten]
+command = "zk"
+args = ["lsp"]
+
+[language-server.harper-ls.config.harper-ls.linters]
+SpellCheck = false  # We use codebook for this
+AnotherThinkComing = true
+SpelledNumbers = true
+ViciousCycle = true
+BoringWords = true
+NoOxfordComma = false  # We do not want this
+PossessiveNoun = true
+ViciousCircleOrCycle = true
+
+[language-server.rust-analyzer.config.check]
+command = "clippy"
+
+[language-server.codebook]
+command = "codebook-lsp"
+args = ["serve"]
+
 [[language]]
 name = "python"
 language-servers = ["ty", "ruff", "codebook", "harper-ls"]
@@ -35,36 +64,10 @@ auto-format = true
 
 [[language]]
 name = "latex"
-language-servers = ["texlab", "codebook", "harper-ls"]
+language-servers = ["badness", "texlab", "codebook", "harper-ls"]
+auto-format = true
 
 [[language]]
-name = "elixir"
-language-servers = ["expert"]
+name = "bibtex"
+language-servers = ["badness", "texlab"]
 auto-format = true
-formatter = { command = "mix", args = ["format", "-"] }
-
-## #######################
-# Set up additional LSPs #
-[language-server.texlab.config.texlab]
-formatterLineLength = 160
-
-[language-server.zettelkasten]
-command = "zk"
-args = ["lsp"]
-
-[language-server.harper-ls.config.harper-ls.linters]
-SpellCheck = false  # We use codebook for this
-AnotherThinkComing = true
-SpelledNumbers = true
-ViciousCycle = true
-BoringWords = true
-NoOxfordComma = false  # We do not want this
-PossessiveNoun = true
-ViciousCircleOrCycle = true
-
-[language-server.rust-analyzer.config.check]
-command = "clippy"
-
-[language-server.codebook]
-command = "codebook-lsp"
-args = ["serve"]

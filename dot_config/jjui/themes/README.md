@@ -1,3 +1,3 @@
 # jjui Themes
 
-Taken from: <https://github.com/vic/tinted-jjui>
+From: <https://github.com/vic/tinted-jjui>

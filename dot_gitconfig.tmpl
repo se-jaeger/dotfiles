@@ -1,7 +1,11 @@
 [user]
 	name = Sebastian Jäger
+{{ if (and (eq .chezmoi.os "darwin") (eq .chezmoi.username "jase")) }}
 	email = git@sebastian-jaeger.me
-	{{ if eq .chezmoi.os "darwin" -}}signingkey = 3608F3D413836957{{ end}}
+	signingkey = 3608F3D413836957
+{{ else }}
+	email = sebastian.s.jaeger@mercedes-benz.com
+{{ end }}
 
 [core]
 	excludesfile = {{ .chezmoi.homeDir }}/.gitignore_global
@@ -10,10 +14,20 @@
 	conflictstyle = diff3
 
 [diff]
-    external = difft
+	external = difft
 	colorMoved = default
 
 [init]
 	defaultBranch = main
-{{ if eq .chezmoi.os "darwin" -}}[commit]
-	gpgsign = true{{ end}}
+
+{{ if (and (eq .chezmoi.os "darwin") (not (eq .chezmoi.username "jase"))) }}
+[commit]
+	gpgsign = true
+
+[includeIf "gitdir:~/code/private/"]
+	path = ~/code/private/.gitconfig
+
+[includeIf "gitdir:~/.local/share/chezmoi/"]
+	path = ~/code/private/.gitconfig
+{{ end }}
+

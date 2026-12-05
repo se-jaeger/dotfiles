@@ -4,23 +4,31 @@
 backend = "watchman"
 watchman.register-snapshot-trigger = true
 
+{{ if (and (eq .chezmoi.os "darwin") (eq .chezmoi.username "jase"))  -}}
 [user]
 name = "Sebastian Jäger"
 email = "git@sebastian-jaeger.me"
+
+[signing]
+behavior = "own"
+backend = "gpg"
+{{ else }}
+[user]
+name = "Sebastian Jäger"
+email = "sebastian.s.jaeger@mercedes-benz.com"
+
+[[--scope]]
+--when.repositories = ["~/code/private", "~/.local/share/chezmoi"]
+[--scope.user]
+email = "git@sebastian-jaeger.me"
+{{ end }}
 
 [ui]
 default-command = ["log", "--reversed"]
 diff-formatter = ["difft", "--color=always", "$left", "$right"]
 show-cryptographic-signatures = true
 
-{{ if eq .chezmoi.os "darwin" -}}
-[signing]
-behavior = "own"
-backend = "gpg"
-{{ end }}
-
 [templates]
-git_push_bookmark = '"se-jaeger/push-" ++ change_id.short()'
 commit_trailers = "format_signed_off_by_trailer(self)"
 # Shows also which files changed in working directory (or nothing)
 log = '''builtin_log_oneline ++ if(

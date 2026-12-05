@@ -17,7 +17,7 @@ dir = "$SECOND_BRAIN"
 # default-title = "Untitled"
 
 # Template used to generate a note's filename, without extension.
-# filename = "{{id}}"
+filename = "{{id}}-{{slug title}}"
 
 # The file extension used for the notes.
 # extension = "md"
@@ -84,7 +84,7 @@ template = "source.md"
 [format.markdown]
 # Format used to generate links between notes.
 # Either "wiki", "markdown" or a custom template. Default is "markdown".
-link-format = "markdown"
+# link-format = "wiki"
 # Indicates whether a link's path will be percent-encoded.
 # Defaults to true for "markdown" format and false for "wiki" format.
 # link-encode-path = true
@@ -93,12 +93,18 @@ link-format = "markdown"
 # link-drop-extension = true
 
 # Enable support for #hashtags.
-hashtags = true
+hashtags = false
 # Enable support for :colon:separated:tags:.
 colon-tags = false
 # Enable support for Bear's #multi-word tags#
 # Hashtags must be enabled for multi-word tags to work.
 multiword-tags = false
+
+# [format.markdown.frontmatter]
+
+# Define custom keys and properties of the frontmatter block
+# creation-date-key = "created" # default is "date"
+# modification-date-key = "changed" # default is "modified"
 
 # EXTERNAL TOOLS
 [tool]
@@ -116,28 +122,32 @@ multiword-tags = false
 # bat is a great tool to render Markdown document with syntax highlighting.
 # https://github.com/sharkdp/bat
 # fzf-preview = "bat -p --color always {-1}"
-# fzf-preview = "zk list --quiet --format full --limit 1 {-1}"
 
 # LSP
 #
 #   Configure basic editor integration for LSP-compatible editors.
-#   See https://github.com/zk-org/zk/blob/main/docs/editors-integration.md
+#   See https://zk-org.github.io/zk/tips/editors-integration.html
 #
 [lsp]
-
 [lsp.diagnostics]
 # Each diagnostic can have for value: none, hint, info, warning, error
 
 # Report titles of wiki-links as hints.
-wiki-title = "info"
+# wiki-title = "hint"
 # Warn for dead links between notes.
 dead-link = "error"
+# Warn when a note links to itself.
+# self-link = "warning"
+# Report missing backlinks
+# missing-backlink = { level = "hint", position = "bottom" }
 
 [lsp.completion]
 # Customize the completion pop-up of your LSP client.
 
 # Show the note title in the completion pop-up, or fallback on its path if empty.
 # note-label = "{{title-or-path}}"
+# Filter the notes offered as completion items using CLI filtering options.
+# note-filter = "--tag project"
 # Filter out the completion pop-up using the note title or its path.
 # note-filter-text = "{{title}} {{path}}"
 # Show the note filename without extension as detail.

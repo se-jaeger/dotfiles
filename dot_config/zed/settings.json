@@ -7,136 +7,64 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
-  "format_on_save": "on",
-  "agent": {
-    "dock": "right",
-    "favorite_models": [],
-    "default_profile": "write",
-    "model_parameters": [],
-  },
-  "inlay_hints": {
-    "enabled": true,
-  },
   "cli_default_open_behavior": "new_window",
-  "edit_predictions": {
-    "allow_data_collection": "no",
-  },
-  "language_models": {
-    "openai_compatible": {
-      "BHT": {
-        "api_url": "https://lumis-api.bht-berlin.de/v1",
-        "available_models": [
-          {
-            "name": "bht/small",
-            "max_tokens": 200000,
-            "max_output_tokens": 4096,
-            "max_completion_tokens": 60000,
-            "capabilities": {
-              "tools": true,
-              "images": false,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "chat_completions": true,
-              "interleaved_reasoning": false,
-              "max_tokens_parameter": false,
-            },
-          },
-          {
-            "name": "bht/medium",
-            "max_tokens": 200000,
-            "max_output_tokens": 4096,
-            "max_completion_tokens": 28000,
-            "capabilities": {
-              "tools": true,
-              "images": false,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "chat_completions": true,
-              "interleaved_reasoning": false,
-              "max_tokens_parameter": false,
-            },
-          },
-          {
-            "name": "bht/large",
-            "max_tokens": 200000,
-            "max_output_tokens": 4096,
-            "max_completion_tokens": 190000,
-            "capabilities": {
-              "tools": true,
-              "images": false,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "chat_completions": true,
-              "interleaved_reasoning": false,
-              "max_tokens_parameter": false,
-            },
-          },
-        ],
+  "agent_servers": {
+    "claude-acp": {
+      "default_config_options": {
+        "ultracode": false,
+        "effort": "default",
+        "model": "sonnet",
+        "mode": "plan"
       },
+      "type": "registry",
     },
   },
-  "disable_ai": false,
-  "debugger": {
-    "timeout": 2000,
+  "edit_predictions": {
+    "allow_data_collection": "no",
+    "provider": "none",
   },
-  "proxy": "",
+  "agent": {
+    "enable_feedback": false,
+    "default_model": {
+      "provider": "nexus_anthropic",
+      "model": "anthropic.claude-sonnet-4-6",
+      "enable_thinking": false,
+    },
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+  "language_models": {},
+  "terminal": {
+    "shell": {
+      "program": "fish",
+    },
+  },
+  "relative_line_numbers": "enabled",
+  "vim": {
+    "use_system_clipboard": "never",
+  },
   "project_panel": {
     "dock": "left",
   },
-  "outline_panel": {
-    "dock": "left",
+  "code_lens": "on",
+  "inlay_hints": {
+    "show_type_hints": true,
+    "show_parameter_hints": true,
+    "show_other_hints": true,
+    "show_background": false,
+    "show_value_hints": false,
+    "enabled": true,
   },
-  "collaboration_panel": {
-    "dock": "left",
-  },
-
-  "agent_servers": {
-    "OpenCode": {
-      "default_config_options": {
-        "effort": "high",
-        "mode": "build",
-        "model": "bht_llms/bht/large",
-      },
-      "favorite_config_option_values": {
-        "model": ["bht_llms/bht/large"],
-      },
-      "type": "custom",
-      "command": "opencode",
-      "args": ["acp"],
-    },
-  },
-  "git_panel": {
-    "dock": "left",
-  },
-  "vim": {
-    "use_system_clipboard": "never",
-    "toggle_relative_line_numbers": true,
-    "use_smartcase_find": true,
-  },
-  "terminal": {
-    "copy_on_select": true,
-    "shell": "system",
-  },
-  "languages": {
-    "Python": {
-      "preferred_line_length": 160,
-      "code_actions_on_format": {
-        "source.organizeImports.ruff": true,
-      },
-      "formatter": {
-        "language_server": {
-          "name": "ruff",
-        },
-      },
-      "language_servers": ["ty", "ruff"],
-    },
-  },
+  "format_on_save": "on",
+  "helix_mode": true,
+  "disable_ai": false,
+  "proxy": "",
   "telemetry": {
     "diagnostics": false,
     "metrics": false,
+    "anthropic_retention": false,
   },
   "vim_mode": false,
-  "helix_mode": true,
   "ui_font_size": 16,
   "buffer_font_size": 15,
   "theme": {
@@ -144,4 +72,10 @@
     "light": "Gruvbox Light",
     "dark": "Gruvbox Dark",
   },
+  "languages": {
+    "Python": {
+      "language_servers": ["ty", "ruff"],
+    },
+  },
 }
+
