@@ -7,7 +7,10 @@ set --global --export XDG_DATA_HOME "$HOME/.local/share"
 set --global --export XDG_CACHE_HOME "$HOME/.cache"
 
 # PKM
-set --global --export SECOND_BRAIN "$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/second-brain"
+set --global --export SECOND_BRAIN /Volumes/ServerDocuments/zettelkasten
+
+# todo.txt
+set --global --export TODO_DIR /Volumes/ServerDocuments/todo
 
 # default language
 set --global --export LANG "en_US.UTF-8"
@@ -22,7 +25,6 @@ end
 set --global --export TERM xterm-256color
 
 set --global --export RIPGREP_CONFIG_PATH "$XDG_CONFIG_HOME/ripgrep/config"
-set --global --export TEALDEER_CONFIG_DIR "$XDG_CONFIG_HOME/tealdeer"
 
 # use bat for manpages
 if type --query bat
@@ -31,8 +33,7 @@ end
 
 # fzf
 set --global --export FZF_DEFAULT_COMMAND "fd --follow"
-set --global --export FZF_DEFAULT_OPTS "
-    --height 20
+set --global --export FZF_DEFAULT_OPTS "--height 20
     --preview-window 'right,50%,wrap'
     --layout reverse
     --cycle
