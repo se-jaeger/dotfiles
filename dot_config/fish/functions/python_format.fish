@@ -6,7 +6,7 @@ function python_format --argument-names directory
         set directory (pwd)
     end
 
-    set TY_CMD "ty check $directory"
+    set TY_CMD "ty check --fix $directory"
     set RUFF_CHECK_CMD "ruff check --fix $directory"
     set RUFF_FORMAT_CMD "ruff format $directory"
 
