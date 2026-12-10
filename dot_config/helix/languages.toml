@@ -20,9 +20,6 @@ NoOxfordComma = false  # We do not want this
 PossessiveNoun = true
 ViciousCircleOrCycle = true
 
-[language-server.rust-analyzer.config.check]
-command = "clippy"
-
 [language-server.codebook]
 command = "codebook-lsp"
 args = ["serve"]
@@ -52,10 +49,6 @@ language-servers = ["codebook", "harper-ls"]
 name = "markdown"
 language-servers = ["rumdl", "zettelkasten", "codebook", "harper-ls"]
 auto-format = true
-
-[[language]]
-name = "rust"
-language-servers = ["rust-analyzer", "codebook", "harper-ls"]
 
 [[language]]
 name = "toml"
