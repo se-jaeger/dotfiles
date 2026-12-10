@@ -7,21 +7,19 @@ dictionaries = ["en_us", "de"]
 # Codebook will add words here when you select "Add to dictionary"
 # Default: []
 words = [
-    "codebook",
-    "rustc",
-    "alacritty",
-    "clippy",
-    "gruvbox",
-    "harper",
-    "pdflatex",
-    "pylyzer",
-    "scls",
-    "synctex",
-    "taplo",
-    "texbin",
-    "texlab",
-    "zellij",
-    "dprint",
+  "codebook",
+  "alacritty",
+  "clippy",
+  "gruvbox",
+  "harper",
+  "pdflatex",
+  "pylyzer",
+  "scls",
+  "synctex",
+  "taplo",
+  "texbin",
+  "texlab",
+  "zellij",
 ]
 
 # Words that should always be flagged as incorrect
@@ -36,8 +34,8 @@ ignore_paths = ["target/**/*", "**/*.json", ".git/**/*"]
 # Useful for domain-specific strings or patterns
 # Default: []
 ignore_patterns = [
-    "^[ATCG]+$", # DNA sequences
-    "\\d{3}-\\d{2}-\\d{4}", # Social Security Number format
+  "^[ATCG]+$",  # DNA sequences
+  "\\d{3}-\\d{2}-\\d{4}",  # Social Security Number format
 ]
 
 # Whether to use global configuration (project config only)
